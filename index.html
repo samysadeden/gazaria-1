@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#073b29" />
+  <title>موسوعة سؤال وجواب في التجويد | أبيات المقدمة الجزرية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald-950: #041f16;
+      --emerald-900: #063122;
+      --emerald-800: #0a4a34;
+      --emerald-700: #0f6346;
+      --emerald-600: #157c58;
+      --gold-200: #f9ebc0;
+      --gold-300: #f0d27a;
+      --gold-400: #d9b145;
+      --gold-500: #b98f22;
+      --gold-600: #8f6c13;
+      --cream-50: #fffdf7;
+      --cream-100: #fbf5e6;
+      --cream-200: #f2e6c8;
+      --ink: #103224;
+      --ink-soft: #2e5645;
+      --ok-bg: #e7f8ee;
+      --ok-border: #1e8f55;
+      --ok-ink: #0c5d33;
+      --err-bg: #fdeeee;
+      --err-border: #c93b3b;
+      --err-ink: #8f1d1d;
+      --font-ar: 'Amiri', 'Traditional Arabic', 'Scheherazade New', 'Noto Naskh Arabic', 'Arabic Typesetting', Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-ar);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(217, 177, 69, 0.16), transparent 40%),
+        radial-gradient(circle at 80% 85%, rgba(21, 124, 88, 0.28), transparent 45%),
+        linear-gradient(145deg, #031911 0%, #063122 50%, #031810 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 9:16 Stage */
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--emerald-900);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(217, 177, 69, 0.35);
+    }
+
+    @media (min-width: 521px) and (min-aspect-ratio: 9/16) {
+      .stage {
+        height: min(96dvh, 920px);
+        width: calc(min(96dvh, 920px) * 9 / 16);
+        border-radius: 22px;
+      }
+    }
+
+    /* Background SVG Frame */
+    .frame-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .lantern-swing-left, .lantern-swing-right {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+      animation: sway 4.6s ease-in-out infinite;
+    }
+    .lantern-swing-right {
+      animation-delay: -2.1s;
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-2.2deg); }
+      50% { transform: rotate(2.2deg); }
+    }
+
+    /* Mute Button */
+    .sound-btn {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      background: linear-gradient(180deg, rgba(8, 60, 42, 0.96), rgba(4, 34, 24, 0.96));
+      border: 1.2px solid rgba(240, 210, 122, 0.85);
+      color: var(--gold-200);
+      border-radius: 999px;
+      padding: 1px 10px;
+      font-family: var(--font-ar);
+      font-size: 10.5px;
+      line-height: 1.45;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .sound-btn:active {
+      transform: translateX(-50%) scale(0.95);
+    }
+
+    /* Safe inner content area (never overlaps top lanterns or bottom mosque) */
+    .screen {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(50px, 8.6dvh, 72px) clamp(18px, 5vw, 28px) clamp(50px, 8.2dvh, 68px);
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+    .screen.active {
+      display: flex;
+      animation: fadeSlide 0.28s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Header block: Logo -> Series -> Topic ribbon */
+    .header-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(2px, 0.45dvh, 5px);
+      flex-shrink: 0;
+    }
+    .logo-wrap {
+      width: clamp(48px, 7.6dvh, 66px);
+      height: clamp(48px, 7.6dvh, 66px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 3px 7px rgba(0, 0, 0, 0.22));
+    }
+    .logo-wrap svg {
+      width: 100%;
+      height: 100%;
+    }
+    .series-title {
+      font-size: clamp(13px, 2.05dvh, 17px);
+      font-weight: 700;
+      color: var(--emerald-800);
+      text-align: center;
+      line-height: 1.2;
+      margin: 0;
+      letter-spacing: 0.1px;
+    }
+    .topic-ribbon {
+      position: relative;
+      background: linear-gradient(135deg, #0b5a3f 0%, #073f2c 55%, #0d6949 100%);
+      color: var(--gold-200);
+      border: 1.5px solid var(--gold-400);
+      border-radius: 999px;
+      padding: clamp(2px, 0.45dvh, 5px) clamp(14px, 4vw, 22px);
+      font-size: clamp(12.5px, 1.9dvh, 15.5px);
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.3;
+      box-shadow: 0 3px 10px rgba(7, 59, 41, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      border: 1.5px solid var(--gold-300);
+      border-radius: 14px;
+      padding: clamp(8px, 1.3dvh, 12px) 16px;
+      font-family: var(--font-ar);
+      font-size: clamp(15px, 2.25dvh, 18px);
+      font-weight: 700;
+      color: #fffdf5;
+      background: linear-gradient(135deg, #106c4c 0%, #094530 60%, #106c4c 100%);
+      box-shadow: 0 5px 14px rgba(6, 49, 34, 0.34), inset 0 1px 0 rgba(249, 235, 192, 0.35);
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease, opacity 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.07);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.25);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #d7ae3c 0%, #a87e16 55%, #caa032 100%);
+      color: #1c1402;
+      border-color: #faeec8;
+      box-shadow: 0 5px 14px rgba(143, 108, 19, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    .btn-outline {
+      background: rgba(255, 253, 247, 0.9);
+      color: var(--emerald-800);
+      border: 1.5px solid var(--gold-400);
+      box-shadow: 0 2px 8px rgba(6, 49, 34, 0.12);
+    }
+
+    /* ================= START SCREEN ================= */
+    #screenStart {
+      justify-content: center;
+      gap: clamp(12px, 2.2dvh, 22px);
+    }
+    .start-card {
+      width: 100%;
+      background: rgba(255, 253, 247, 0.92);
+      border: 1.5px solid rgba(217, 177, 69, 0.72);
+      border-radius: 18px;
+      padding: clamp(14px, 2.2dvh, 22px) clamp(14px, 4vw, 20px);
+      box-shadow: 0 8px 24px rgba(6, 49, 34, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(8px, 1.35dvh, 13px);
+      text-align: center;
+    }
+    .start-welcome {
+      font-size: clamp(17px, 2.5dvh, 21px);
+      font-weight: 700;
+      color: var(--emerald-800);
+      margin: 0;
+      line-height: 1.3;
+    }
+    .start-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      width: 100%;
+    }
+    .meta-chip {
+      background: linear-gradient(180deg, #f5eedb 0%, #ede0bf 100%);
+      border: 1px solid rgba(185, 143, 34, 0.45);
+      border-radius: 11px;
+      padding: clamp(5px, 0.8dvh, 8px) 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.15;
+    }
+    .meta-chip strong {
+      font-size: clamp(14px, 2.1dvh, 17px);
+      color: var(--emerald-900);
+    }
+    .meta-chip span {
+      font-size: clamp(10px, 1.4dvh, 12px);
+      color: var(--ink-soft);
+    }
+    .name-label {
+      width: 100%;
+      text-align: right;
+      font-size: clamp(13.5px, 1.95dvh, 16px);
+      font-weight: 700;
+      color: var(--emerald-900);
+      margin-bottom: -4px;
+    }
+    .name-input {
+      width: 100%;
+      padding: clamp(9px, 1.35dvh, 12px) 14px;
+      border: 1.5px solid var(--gold-400);
+      border-radius: 12px;
+      background: #fff;
+      font-family: var(--font-ar);
+      font-size: clamp(15px, 2.25dvh, 18px);
+      font-weight: 700;
+      color: var(--emerald-950);
+      text-align: center;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+      box-shadow: inset 0 2px 5px rgba(6, 49, 34, 0.08);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .name-input:focus {
+      border-color: var(--emerald-600);
+      box-shadow: 0 0 0 3px rgba(21, 124, 88, 0.18);
+    }
+    .attempts-info {
+      width: 100%;
+      font-size: clamp(12px, 1.75dvh, 14px);
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 5px 10px;
+      background: rgba(15, 99, 70, 0.08);
+      color: var(--emerald-800);
+      border: 1px dashed rgba(15, 99, 70, 0.35);
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.3;
+    }
+    .attempts-info.exhausted {
+      background: var(--err-bg);
+      color: var(--err-ink);
+      border-color: rgba(201, 59, 59, 0.45);
+    }
+    .start-foot-note {
+      font-size: clamp(11px, 1.55dvh, 13px);
+      color: var(--ink-soft);
+      text-align: center;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    /* ================= QUIZ SCREEN ================= */
+    .quiz-body {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: clamp(5px, 0.95dvh, 10px);
+      margin-top: clamp(4px, 0.8dvh, 8px);
+      min-height: 0;
+    }
+    .meta-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .q-counter {
+      background: linear-gradient(135deg, var(--gold-200), #ebd186);
+      color: var(--emerald-950);
+      border: 1px solid var(--gold-500);
+      border-radius: 999px;
+      padding: 2px 12px;
+      font-size: clamp(12px, 1.75dvh, 14.5px);
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .score-pill {
+      background: rgba(10, 74, 52, 0.1);
+      color: var(--emerald-900);
+      border: 1px solid rgba(10, 74, 52, 0.3);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: clamp(11.5px, 1.65dvh, 13.5px);
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(10, 74, 52, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(185, 143, 34, 0.32);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 5%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-500), var(--gold-300), var(--emerald-600));
+      transition: width 0.3s ease;
+    }
+
+    .question-box {
+      width: 100%;
+      background: linear-gradient(180deg, #fffdf8 0%, #f9f1df 100%);
+      border: 1.5px solid var(--gold-400);
+      border-right: 4.5px solid var(--emerald-700);
+      border-radius: 14px;
+      padding: clamp(8px, 1.35dvh, 14px) clamp(11px, 3vw, 15px);
+      box-shadow: 0 4px 14px rgba(6, 49, 34, 0.11);
+      flex-shrink: 0;
+      text-align: center;
+    }
+    .q-type-badge {
+      display: inline-block;
+      margin-bottom: 3px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: rgba(185, 143, 34, 0.16);
+      color: var(--gold-600);
+      border: 1px solid rgba(185, 143, 34, 0.45);
+      font-size: clamp(10.5px, 1.45dvh, 12px);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .question-text {
+      margin: 0;
+      font-size: clamp(15px, 2.35dvh, 19.5px);
+      font-weight: 700;
+      color: var(--emerald-950);
+      line-height: 1.42;
+    }
+
+    /* Options stacked in clean rows */
+    .options-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(5px, 0.85dvh, 9px);
+      flex: 1;
+      justify-content: center;
+      min-height: 0;
+    }
+    .opt-btn {
+      width: 100%;
+      border: 1.5px solid rgba(185, 143, 34, 0.62);
+      border-radius: 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #fbf5e7 100%);
+      color: var(--emerald-950);
+      padding: clamp(6px, 1.05dvh, 11px) clamp(10px, 3vw, 13px);
+      font-family: var(--font-ar);
+      font-size: clamp(13.5px, 2.05dvh, 17px);
+      font-weight: 700;
+      line-height: 1.3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: right;
+      cursor: pointer;
+      box-shadow: 0 2px 7px rgba(6, 49, 34, 0.08);
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .opt-btn.dense {
+      padding: clamp(4px, 0.65dvh, 7.5px) clamp(9px, 2.8vw, 12px);
+      font-size: clamp(12px, 1.72dvh, 15px);
+      line-height: 1.22;
+    }
+    .opt-btn.ultra-dense {
+      padding: clamp(3px, 0.52dvh, 6px) clamp(8px, 2.5vw, 11px);
+      font-size: clamp(11.5px, 1.6dvh, 14px);
+      line-height: 1.2;
+    }
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+    .opt-bullet {
+      width: clamp(22px, 3.1dvh, 26px);
+      height: clamp(22px, 3.1dvh, 26px);
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: rgba(15, 99, 70, 0.1);
+      border: 1px solid rgba(15, 99, 70, 0.35);
+      color: var(--emerald-800);
+      font-size: clamp(11.5px, 1.65dvh, 13.5px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .opt-btn.multi .opt-bullet {
+      border-radius: 7px;
+    }
+    .opt-text {
+      flex: 1;
+      word-break: break-word;
+    }
+    .opt-icon {
+      font-size: clamp(15px, 2.2dvh, 18px);
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .opt-btn.selected {
+      background: linear-gradient(180deg, #eef6f1 0%, #dbeee3 100%);
+      border-color: var(--emerald-600);
+      box-shadow: 0 0 0 2px rgba(21, 124, 88, 0.22);
+    }
+    .opt-btn.selected .opt-bullet {
+      background: var(--emerald-700);
+      color: #fff;
+      border-color: var(--emerald-700);
+    }
+    .opt-btn.correct {
+      background: linear-gradient(180deg, #eafbf0 0%, #d3f3df 100%);
+      border-color: var(--ok-border);
+      color: var(--ok-ink);
+      box-shadow: 0 0 0 2px rgba(30, 143, 85, 0.22);
+      animation: popGood 0.3s ease;
+    }
+    .opt-btn.correct .opt-bullet {
+      background: var(--ok-border);
+      color: #fff;
+      border-color: var(--ok-border);
+    }
+    .opt-btn.wrong {
+      background: linear-gradient(180deg, #fff1f1 0%, #fadada 100%);
+      border-color: var(--err-border);
+      color: var(--err-ink);
+      animation: shakeBad 0.34s ease;
+    }
+    .opt-btn.wrong .opt-bullet {
+      background: var(--err-border);
+      color: #fff;
+      border-color: var(--err-border);
+    }
+    @keyframes popGood {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.025); }
+      100% { transform: scale(1); }
+    }
+    @keyframes shakeBad {
+      0%, 100% { transform: translateX(0); }
+      22% { transform: translateX(3px); }
+      45% { transform: translateX(-3px); }
+      70% { transform: translateX(2px); }
+    }
+
+    /* Inline compact feedback strip */
+    .feedback-bar {
+      width: 100%;
+      border-radius: 12px;
+      padding: clamp(5px, 0.8dvh, 8px) 10px;
+      text-align: center;
+      font-size: clamp(12.5px, 1.8dvh, 15px);
+      font-weight: 700;
+      line-height: 1.3;
+      flex-shrink: 0;
+      min-height: clamp(32px, 4.4dvh, 42px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px dashed rgba(185, 143, 34, 0.35);
+      background: rgba(255, 253, 247, 0.65);
+      color: var(--ink-soft);
+      transition: all 0.2s ease;
+    }
+    .feedback-bar.ok {
+      background: var(--ok-bg);
+      border: 1.5px solid var(--ok-border);
+      color: var(--ok-ink);
+    }
+    .feedback-bar.err {
+      background: var(--err-bg);
+      border: 1.5px solid var(--err-border);
+      color: var(--err-ink);
+    }
+    .feedback-note {
+      font-size: clamp(10.5px, 1.45dvh, 12px);
+      font-weight: 400;
+      margin-top: 1px;
+      line-height: 1.25;
+      color: #164430;
+    }
+
+    .quiz-actions {
+      width: 100%;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ================= CERTIFICATE SCREEN ================= */
+    #confetti-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 25;
+    }
+    .cert-screen {
+      justify-content: space-between;
+      padding-top: clamp(46px, 7.6dvh, 64px);
+      padding-bottom: clamp(46px, 7.2dvh, 60px);
+    }
+    .cert-card {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      border-radius: 18px;
+      padding: clamp(10px, 1.6dvh, 16px) clamp(12px, 3.6vw, 18px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      overflow: hidden;
+      background: var(--cert-bg, linear-gradient(160deg, #fffdf6 0%, #f5ebd1 100%));
+      border: 3px double var(--cert-accent, #b98f22);
+      box-shadow:
+        0 10px 26px rgba(6, 49, 34, 0.24),
+        inset 0 0 0 3px rgba(255, 255, 255, 0.72),
+        inset 0 0 0 4.5px var(--cert-border-inner, rgba(15, 99, 70, 0.42));
+      margin-bottom: clamp(6px, 1dvh, 10px);
+    }
+    .cert-card.style-dashed {
+      border-style: solid;
+      box-shadow:
+        0 10px 26px rgba(6, 49, 34, 0.24),
+        inset 0 0 0 4px rgba(255, 255, 255, 0.75),
+        inset 0 0 0 6px var(--cert-accent, #b98f22);
+    }
+    .cert-card.style-ornate::before,
+    .cert-card.style-ornate::after {
+      content: "✦";
+      position: absolute;
+      font-size: 16px;
+      color: var(--cert-accent, #b98f22);
+      opacity: 0.7;
+      top: 7px;
+    }
+    .cert-card.style-ornate::before { right: 10px; }
+    .cert-card.style-ornate::after { left: 10px; }
+    .cert-top-bar {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--cert-primary, #0c543c), var(--cert-accent, #d9b145), var(--cert-primary, #0c543c), transparent);
+      flex-shrink: 0;
+    }
+    .cert-logo {
+      width: clamp(44px, 6.8dvh, 58px);
+      height: clamp(44px, 6.8dvh, 58px);
+      flex-shrink: 0;
+    }
+    .cert-logo svg { width: 100%; height: 100%; }
+    .cert-heading {
+      margin: 0;
+      font-size: clamp(16px, 2.4dvh, 21px);
+      font-weight: 700;
+      color: var(--cert-primary, #0a4a34);
+      line-height: 1.2;
+    }
+    .cert-sub {
+      margin: 0;
+      font-size: clamp(11px, 1.55dvh, 13px);
+      color: var(--ink-soft);
+      line-height: 1.2;
+    }
+    .cert-name {
+      margin: 0;
+      padding: 2px 14px;
+      font-size: clamp(19px, 3dvh, 26px);
+      font-weight: 700;
+      color: var(--cert-primary, #0a4a34);
+      border-bottom: 2px solid var(--cert-accent, #d9b145);
+      line-height: 1.3;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cert-topic {
+      margin: 0;
+      font-size: clamp(12px, 1.75dvh, 14.5px);
+      font-weight: 700;
+      color: #363636;
+      line-height: 1.25;
+    }
+    .cert-middle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .cert-seal {
+      width: clamp(64px, 10dvh, 84px);
+      height: clamp(64px, 10dvh, 84px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff4cf, var(--cert-accent, #d9b145) 70%, #8f6c13 100%);
+      border: 2.5px dashed #fff8df;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22), 0 0 0 2px var(--cert-primary, #0a4a34);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #211602;
+      flex-shrink: 0;
+      transform: rotate(-6deg);
+    }
+    .cert-seal strong {
+      font-size: clamp(16px, 2.55dvh, 22px);
+      line-height: 1;
+    }
+    .cert-seal span {
+      font-size: clamp(9.5px, 1.25dvh, 11px);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .cert-score-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .cert-score-num {
+      font-size: clamp(20px, 3.1dvh, 26px);
+      font-weight: 700;
+      color: var(--cert-primary, #0a4a34);
+      line-height: 1.1;
+    }
+    .cert-grade {
+      display: inline-block;
+      padding: 2px 12px;
+      border-radius: 999px;
+      background: var(--cert-primary, #0a4a34);
+      color: var(--gold-200);
+      font-size: clamp(12px, 1.8dvh, 15px);
+      font-weight: 700;
+      line-height: 1.35;
+      border: 1px solid var(--cert-accent, #d9b145);
+    }
+    .cert-stars {
+      font-size: clamp(15px, 2.3dvh, 20px);
+      letter-spacing: 2px;
+      line-height: 1.1;
+    }
+    .cert-details {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px 6px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(185, 143, 34, 0.35);
+      border-radius: 10px;
+      padding: clamp(5px, 0.8dvh, 7px) 7px;
+      font-size: clamp(10px, 1.42dvh, 12px);
+      font-weight: 700;
+      color: var(--emerald-950);
+      line-height: 1.35;
+      flex-shrink: 0;
+    }
+    .cert-details div {
+      white-space: nowrap;
+    }
+    .cert-details .full-row {
+      grid-column: span 2;
+    }
+    .cert-sign {
+      width: 100%;
+      padding-top: 3px;
+      border-top: 1px solid rgba(185, 143, 34, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .cert-sign small {
+      font-size: clamp(9.5px, 1.3dvh, 11px);
+      color: var(--ink-soft);
+      line-height: 1.1;
+    }
+    .cert-sign strong {
+      font-size: clamp(13px, 1.9dvh, 15.5px);
+      color: var(--cert-primary, #0a4a34);
+      line-height: 1.25;
+    }
+
+    .cert-btn-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .cert-btn-row .btn-primary {
+      font-size: clamp(12.5px, 1.8dvh, 15px);
+      padding: clamp(7px, 1.05dvh, 10px) 8px;
+      border-radius: 12px;
+    }
+    .cert-btn-row .full-span {
+      grid-column: span 2;
+    }
+
+    /* ================= DISCLAIMER SCREEN ================= */
+    .disc-card {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(8px, 1.3dvh, 12px);
+      background: rgba(255, 253, 247, 0.94);
+      border: 1.5px solid var(--gold-400);
+      border-radius: 18px;
+      padding: clamp(12px, 1.8dvh, 18px) clamp(14px, 4vw, 20px);
+      box-shadow: 0 8px 24px rgba(6, 49, 34, 0.16);
+      margin: clamp(6px, 1dvh, 10px) 0;
+      text-align: center;
+    }
+    .cover-mockup {
+      width: clamp(130px, 20dvh, 175px);
+      aspect-ratio: 3 / 4;
+      border-radius: 10px;
+      box-shadow: 0 10px 22px rgba(6, 49, 34, 0.3), -4px 0 0 #05261b;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .cover-mockup svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .disc-text {
+      margin: 0;
+      font-size: clamp(13.5px, 2dvh, 16.5px);
+      line-height: 1.62;
+      color: var(--emerald-950);
+      font-weight: 700;
+    }
+    .disc-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .disc-actions .btn-primary {
+      font-size: clamp(13px, 1.85dvh, 15.5px);
+      padding: clamp(7px, 1.1dvh, 10px) 10px;
+    }
+
+    /* Hidden reusable SVG defs size */
+    .hidden-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Inline SVG Symbol for أكاديمية إتقان Logo -->
+  <svg class="hidden-defs" aria-hidden="true">
+    <defs>
+      <g id="itqan-logo-sym">
+        <circle cx="60" cy="60" r="56" fill="#073d2b" stroke="#d9b145" stroke-width="3.5" />
+        <circle cx="60" cy="60" r="49" fill="none" stroke="#f0d27a" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.85" />
+        <!-- 8-point star behind -->
+        <polygon points="60,12 69,36 94,26 84,51 108,60 84,69 94,94 69,84 60,108 51,84 26,94 36,69 12,60 36,51 26,26 51,36" fill="rgba(217,177,69,0.13)" />
+        <!-- Open Quran Book -->
+        <path d="M27,54 Q43,46 60,55 Q77,46 93,54 L93,76 Q77,69 60,77 Q43,69 27,76 Z" fill="#fbf5e6" stroke="#d9b145" stroke-width="2" />
+        <path d="M60,55 L60,77" stroke="#b98f22" stroke-width="1.8" />
+        <path d="M35,59 Q45,55 54,59 M35,65 Q45,61 54,65 M66,59 Q75,55 85,59 M66,65 Q75,61 85,65" stroke="#0f6346" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.7" />
+        <!-- Crescent & star above book -->
+        <path d="M60,24 A13,13 0 1,0 71,41 A10.5,10.5 0 1,1 60,24 Z" fill="#f0d27a" />
+        <polygon points="66,27 67.5,31 71.5,31 68.3,33.4 69.5,37.2 66,34.8 62.5,37.2 63.7,33.4 60.5,31 64.5,31" fill="#f9ebc0" />
+        <!-- Brand Ribbon Text -->
+        <rect x="24" y="81" width="72" height="19" rx="9.5" fill="#d9b145" stroke="#fff7df" stroke-width="1.1" />
+        <text x="60" y="95" text-anchor="middle" font-family="Amiri, Traditional Arabic, serif" font-size="13.5" font-weight="700" fill="#063122">إتقان</text>
+      </g>
+    </defs>
+  </svg>
+
+  <main class="stage" id="stage">
+    <!-- Embedded 9:16 Emerald-Gold Islamic Frame SVG (Lanterns top corners + Mosque bottom) -->
+    <svg class="frame-bg" viewBox="0 0 360 640" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="bgGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#063827" />
+          <stop offset="48%" stop-color="#0c553c" />
+          <stop offset="100%" stop-color="#052b1e" />
+        </linearGradient>
+        <linearGradient id="innerCream" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#fdf9ec" />
+          <stop offset="50%" stop-color="#f8efd7" />
+          <stop offset="100%" stop-color="#f2e4c2" />
+        </linearGradient>
+        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f7e3a1" />
+          <stop offset="45%" stop-color="#d4a738" />
+          <stop offset="100%" stop-color="#8e6912" />
+        </linearGradient>
+        <radialGradient id="lanternGlow" cx="50%" cy="55%" r="55%">
+          <stop offset="0%" stop-color="#ffefaa" stop-opacity="0.95" />
+          <stop offset="45%" stop-color="#e8b83f" stop-opacity="0.4" />
+          <stop offset="100%" stop-color="#e8b83f" stop-opacity="0" />
+        </radialGradient>
+        <pattern id="islamicTile" width="36" height="36" patternUnits="userSpaceOnUse">
+          <path d="M18,2 L22,14 L34,18 L22,22 L18,34 L14,22 L2,18 L14,14 Z" fill="none" stroke="#d9b145" stroke-width="0.65" opacity="0.22" />
+          <circle cx="18" cy="18" r="2.2" fill="#d9b145" opacity="0.14" />
+        </pattern>
+      </defs>
+
+      <!-- Outer Emerald Frame -->
+      <rect x="0" y="0" width="360" height="640" fill="url(#bgGreen)" />
+      <rect x="0" y="0" width="360" height="640" fill="url(#islamicTile)" />
+
+      <!-- Double Gold Outer Border -->
+      <rect x="6" y="6" width="348" height="628" rx="18" fill="none" stroke="url(#goldGrad)" stroke-width="2.4" />
+      <rect x="11" y="11" width="338" height="618" rx="14" fill="none" stroke="#f0d27a" stroke-width="0.9" opacity="0.7" />
+
+      <!-- Inner Luminous Cream Panel (Arch top, safe margins for lanterns & mosque) -->
+      <path d="M18,62 Q18,34 52,34 L308,34 Q342,34 342,62 L342,576 Q342,592 326,592 L34,592 Q18,592 18,576 Z"
+            fill="url(#innerCream)" stroke="url(#goldGrad)" stroke-width="2.5" />
+      <path d="M23,65 Q23,40 54,40 L306,40 Q337,40 337,65 L337,573 Q337,587 323,587 L37,587 Q23,587 23,573 Z"
+            fill="none" stroke="#b98f22" stroke-width="0.9" opacity="0.55" />
+
+      <!-- Subtle geometric watermark inside cream panel -->
+      <circle cx="180" cy="312" r="118" fill="none" stroke="#d9b145" stroke-width="0.8" opacity="0.14" />
+      <circle cx="180" cy="312" r="95" fill="none" stroke="#0f6346" stroke-width="0.7" opacity="0.09" />
+      <polygon points="180,196 205,274 284,274 220,320 245,398 180,350 115,398 140,320 76,274 155,274"
+               fill="#d9b145" opacity="0.045" />
+
+      <!-- Top Gold Arch Ornament -->
+      <path d="M135,34 Q180,14 225,34" fill="#073d2b" stroke="url(#goldGrad)" stroke-width="2" />
+      <circle cx="180" cy="24" r="3" fill="#f7e3a1" />
+
+      <!-- Hanging Lantern Left (outside text area, properly anchored) -->
+      <g transform="translate(42, 0)">
+        <g class="lantern-swing-left">
+          <circle cx="0" cy="40" r="19" fill="url(#lanternGlow)" />
+          <line x1="0" y1="6" x2="0" y2="21" stroke="#f0d27a" stroke-width="1.6" />
+          <path d="M-4,21 L4,21 L8,28 L-8,28 Z" fill="url(#goldGrad)" />
+          <path d="M-8,28 L8,28 L10,41 L6,50 L-6,50 L-10,41 Z" fill="#0a4f37" stroke="#f0d27a" stroke-width="1.25" />
+          <rect x="-5" y="31" width="10" height="16" rx="2.5" fill="#ffe799" opacity="0.92" />
+          <line x1="0" y1="30" x2="0" y2="48" stroke="#a67c14" stroke-width="0.8" />
+          <path d="M-7,50 L7,50 L3,55 L-3,55 Z" fill="url(#goldGrad)" />
+        </g>
+      </g>
+
+      <!-- Hanging Lantern Right (outside text area, properly anchored) -->
+      <g transform="translate(318, 0)">
+        <g class="lantern-swing-right">
+          <circle cx="0" cy="40" r="19" fill="url(#lanternGlow)" />
+          <line x1="0" y1="6" x2="0" y2="21" stroke="#f0d27a" stroke-width="1.6" />
+          <path d="M-4,21 L4,21 L8,28 L-8,28 Z" fill="url(#goldGrad)" />
+          <path d="M-8,28 L8,28 L10,41 L6,50 L-6,50 L-10,41 Z" fill="#0a4f37" stroke="#f0d27a" stroke-width="1.25" />
+          <rect x="-5" y="31" width="10" height="16" rx="2.5" fill="#ffe799" opacity="0.92" />
+          <line x1="0" y1="30" x2="0" y2="48" stroke="#a67c14" stroke-width="0.8" />
+          <path d="M-7,50 L7,50 L3,55 L-3,55 Z" fill="url(#goldGrad)" />
+        </g>
+      </g>
+
+      <!-- Bottom Mosque Silhouette (strictly below content safe zone) -->
+      <g transform="translate(0, 588)">
+        <rect x="0" y="34" width="360" height="22" fill="#042419" />
+        <!-- Left Minaret -->
+        <rect x="34" y="8" width="9" height="32" fill="#052f20" stroke="#d9b145" stroke-width="0.8" />
+        <path d="M32,8 L38.5,-4 L45,8 Z" fill="#052f20" stroke="#d9b145" stroke-width="0.8" />
+        <line x1="38.5" y1="-4" x2="38.5" y2="-8" stroke="#f0d27a" stroke-width="1" />
+        <!-- Right Minaret -->
+        <rect x="317" y="8" width="9" height="32" fill="#052f20" stroke="#d9b145" stroke-width="0.8" />
+        <path d="M315,8 L321.5,-4 L328,8 Z" fill="#052f20" stroke="#d9b145" stroke-width="0.8" />
+        <line x1="321.5" y1="-4" x2="321.5" y2="-8" stroke="#f0d27a" stroke-width="1" />
+        <!-- Side Domes -->
+        <path d="M62,36 Q84,12 106,36 Z" fill="#052f20" stroke="#d9b145" stroke-width="0.9" />
+        <path d="M254,36 Q276,12 298,36 Z" fill="#052f20" stroke="#d9b145" stroke-width="0.9" />
+        <!-- Center Grand Dome -->
+        <path d="M132,36 Q180,-2 228,36 Z" fill="#063525" stroke="url(#goldGrad)" stroke-width="1.3" />
+        <path d="M177,-3 L183,-3 M180,-9 L180,2" stroke="#f0d27a" stroke-width="1.2" />
+        <circle cx="180" cy="-10" r="2.2" fill="#f7e3a1" />
+        <!-- Subtle Golden Windows -->
+        <rect x="164" y="26" width="5" height="9" rx="2.5" fill="#f0d27a" opacity="0.55" />
+        <rect x="177.5" y="24" width="5" height="11" rx="2.5" fill="#ffe89e" opacity="0.7" />
+        <rect x="191" y="26" width="5" height="9" rx="2.5" fill="#f0d27a" opacity="0.55" />
+        <line x1="16" y1="36" x2="344" y2="36" stroke="#d9b145" stroke-width="1.1" opacity="0.7" />
+      </g>
+    </svg>
+
+    <!-- Sound toggle -->
+    <button type="button" class="sound-btn" id="soundToggle" aria-label="تشغيل أو كتم الصوت">
+      <span id="soundIcon">🔊</span>
+      <span id="soundLabel">الصوت</span>
+    </button>
+
+    <!-- Confetti canvas for certificate screen -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ================= SCREEN 1: START ================= -->
+    <section class="screen active" id="screenStart">
+      <div class="header-block">
+        <div class="logo-wrap">
+          <svg viewBox="0 0 120 120" aria-label="شعار أكاديمية إتقان"><use href="#itqan-logo-sym" /></svg>
+        </div>
+        <h1 class="series-title">موسوعة سؤال وجواب فى التجويد</h1>
+        <div class="topic-ribbon">التكليف الأول: أبيات المقدمة الجزرية</div>
+      </div>
+
+      <div class="start-card">
+        <h2 class="start-welcome">أهلاً بك في مسابقة التجويد المباركة</h2>
+        <div class="start-meta-grid">
+          <div class="meta-chip">
+            <strong>20</strong>
+            <span>سؤالاً</span>
+          </div>
+          <div class="meta-chip">
+            <strong>3</strong>
+            <span>محاولات يومياً</span>
+          </div>
+          <div class="meta-chip">
+            <strong>100</strong>
+            <span>الدرجة</span>
+          </div>
+        </div>
+
+        <label class="name-label" for="playerName">اسم المتسابق:</label>
+        <input
+          type="text"
+          id="playerName"
+          class="name-input"
+          placeholder="اكتب اسمك الكامل هنا..."
+          maxlength="42"
+          autocomplete="name"
+        />
+
+        <div class="attempts-info" id="attemptsInfo">
+          اكتب اسمك لعرض عدد محاولاتك المتبقية اليوم
+        </div>
+
+        <button type="button" class="btn-primary btn-gold" id="btnStart">
+          <span>ابدأ الاختبار الآن</span>
+          <span>✦</span>
+        </button>
+
+        <p class="start-foot-note">
+          النقطة تُحسب للإجابة الصحيحة من <strong>أول محاولة فقط</strong>، مع إتاحة إعادة المحاولة للتعلّم.
+        </p>
+      </div>
+
+      <div style="height: 2px; flex-shrink: 0;"></div>
+    </section>
+
+    <!-- ================= SCREEN 2: QUIZ ================= -->
+    <section class="screen" id="screenQuiz">
+      <div class="header-block">
+        <div class="logo-wrap">
+          <svg viewBox="0 0 120 120" aria-label="شعار أكاديمية إتقان"><use href="#itqan-logo-sym" /></svg>
+        </div>
+        <div class="series-title">موسوعة سؤال وجواب فى التجويد</div>
+        <div class="topic-ribbon">التكليف الأول: أبيات المقدمة الجزرية</div>
+      </div>
+
+      <div class="quiz-body">
+        <div class="meta-row">
+          <span class="q-counter" id="qCounter">السؤال 1 من 20</span>
+          <span class="score-pill" id="liveScore">النقاط: 0</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="question-box">
+          <div class="q-type-badge" id="qTypeBadge" style="display:none;"></div>
+          <p class="question-text" id="questionText">...</p>
+        </div>
+
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="feedback-bar" id="feedbackBar">
+          <span>اختر الإجابة الصحيحة</span>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" id="btnConfirmMulti" style="display:none;">
+            تأكيد الإجابة
+          </button>
+          <button type="button" class="btn-primary" id="btnNext" disabled>
+            السؤال التالي
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCREEN 3: RESULT & CERTIFICATE ================= -->
+    <section class="screen cert-screen" id="screenCert">
+      <div class="cert-card" id="certCard">
+        <div class="cert-top-bar"></div>
+
+        <div class="cert-logo">
+          <svg viewBox="0 0 120 120" aria-label="شعار أكاديمية إتقان"><use href="#itqan-logo-sym" /></svg>
+        </div>
+
+        <div>
+          <h2 class="cert-heading" id="certHeading">شهادة تهنئة وتقدير</h2>
+          <p class="cert-sub">تشهد أكاديمية إتقان بأن المتسابق/ـة</p>
+        </div>
+
+        <div class="cert-name" id="certName">-</div>
+        <p class="cert-topic">أتمّ اختبار: <strong>التكليف الأول — أبيات المقدمة الجزرية</strong></p>
+
+        <div class="cert-middle">
+          <div class="cert-score-box">
+            <div class="cert-score-num" id="certScoreNum">100 / 100</div>
+            <div class="cert-grade" id="certGrade">ممتاز مع مرتبة الشرف</div>
+            <div class="cert-stars" id="certStars">⭐⭐⭐⭐⭐</div>
+          </div>
+          <div class="cert-seal" id="certSeal">
+            <strong id="certPercent">100%</strong>
+            <span id="certSealText">مُعتمد</span>
+          </div>
+        </div>
+
+        <div class="cert-details">
+          <div>📅 <span id="certDate">-</span></div>
+          <div>🔢 <span id="certCode">-</span></div>
+          <div>🎯 محاولة اليوم: <span id="certAttemptToday">-</span></div>
+          <div>📊 الإجمالي: <span id="certAttemptTotal">-</span></div>
+        </div>
+
+        <div class="cert-sign">
+          <small>توقيع المشرف العام</small>
+          <strong>مهندس سامي - أكاديمية إتقان</strong>
+        </div>
+      </div>
+
+      <div class="cert-btn-row">
+        <button type="button" class="btn-primary btn-gold" id="btnSaveCert">حفظ الشهادة صورة</button>
+        <button type="button" class="btn-primary" id="btnOpenDisc">التنويه والمصدر</button>
+        <button type="button" class="btn-primary btn-outline full-span" id="btnRetry">العودة لبداية الاختبار</button>
+      </div>
+    </section>
+
+    <!-- ================= SCREEN 4: DISCLAIMER ================= -->
+    <section class="screen" id="screenDisc">
+      <div class="header-block">
+        <div class="logo-wrap">
+          <svg viewBox="0 0 120 120" aria-label="شعار أكاديمية إتقان"><use href="#itqan-logo-sym" /></svg>
+        </div>
+        <div class="series-title">تنويه وإقرار بالمصدر</div>
+        <div class="topic-ribbon">المقدمة الجزرية في فن التجويد</div>
+      </div>
+
+      <div class="disc-card">
+        <!-- Designed Cover Illustration for the Source Quiz -->
+        <div class="cover-mockup" aria-label="غلاف التكليف الأول في شرح المقدمة الجزرية">
+          <svg viewBox="0 0 180 240">
+            <defs>
+              <linearGradient id="covGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0d5b40" />
+                <stop offset="60%" stop-color="#063424" />
+                <stop offset="100%" stop-color="#042217" />
+              </linearGradient>
+            </defs>
+            <rect width="180" height="240" fill="url(#covGrad)" />
+            <rect x="8" y="8" width="164" height="224" rx="6" fill="none" stroke="#d9b145" stroke-width="2" />
+            <rect x="13" y="13" width="154" height="214" rx="4" fill="none" stroke="#f0d27a" stroke-width="0.8" opacity="0.7" />
+            <path d="M40,62 Q90,26 140,62 L140,178 Q90,192 40,178 Z" fill="#fbf5e6" stroke="#d9b145" stroke-width="1.6" />
+            <text x="90" y="72" text-anchor="middle" font-family="Amiri, Traditional Arabic, serif" font-size="11" font-weight="700" fill="#8f6c13">التكليف البيتي الأول</text>
+            <line x1="56" y1="80" x2="124" y2="80" stroke="#d9b145" stroke-width="1" />
+            <text x="90" y="102" text-anchor="middle" font-family="Amiri, Traditional Arabic, serif" font-size="16" font-weight="700" fill="#073d2b">المقدمة الجزرية</text>
+            <text x="90" y="122" text-anchor="middle" font-family="Amiri, Traditional Arabic, serif" font-size="12.5" font-weight="700" fill="#0f6346">في فن التجويد</text>
+            <text x="90" y="144" text-anchor="middle" font-family="Amiri, Traditional Arabic, serif" font-size="10.2" fill="#2e5645">للإمام أبي الخير</text>
+            <text x="90" y="159" text-anchor="middle" font-family="Amiri, Traditional Arabic, serif" font-size="10.5" font-weight="700" fill="#073d2b">محمد بن محمد ابن الجزري</text>
+            <text x="90" y="173" text-anchor="middle" font-family="Amiri, Traditional Arabic, serif" font-size="9.5" fill="#8f6c13">(ت ٨٣٣ هـ)</text>
+            <text x="90" y="210" text-anchor="middle" font-family="Amiri, Traditional Arabic, serif" font-size="10" font-weight="700" fill="#f0d27a">باب مقدمة المتن</text>
+          </svg>
+        </div>
+
+        <p class="disc-text">
+          أسئلة هذا الاختبار مأخوذة من نموذج
+          (التكليف البيتي الأول: أبيات المقدمة)
+          في شرح المقدمة الجزرية في فن التجويد للإمام أبي الخير محمد بن محمد ابن الجزري رحمه الله.
+          وليس لنا فيها أي فضل سوى أننا حوّلنا مادتها العلمية إلى لعبة شيّقة ممتعة باستخدام تقنيات البرمجة لتسهل الاستفادة منها.
+          جزى الله القائمين عليها خيراً.
+        </p>
+
+        <div class="disc-actions">
+          <button type="button" class="btn-primary btn-gold" id="btnBackCert">العودة للشهادة</button>
+          <button type="button" class="btn-primary btn-outline" id="btnBackHome">الصفحة الرئيسية</button>
+        </div>
+      </div>
+
+      <div style="height: 2px; flex-shrink: 0;"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==========================================================
+         1. QUESTION BANK (Reviewed & Corrected from Google Form)
+            20 Questions: 19 single-choice + 1 multi-select (Q13)
+         ========================================================== */
+      const QUESTIONS = [
+        {
+          id: 1,
+          type: 'single',
+          text: 'تكون الصلاة على النبي محمد ﷺ (دعاءً) إذا كانت من:',
+          options: ['العباد', 'الملائكة', 'الله عز وجل'],
+          correct: ['العباد'],
+          note: 'الصلاة من الله ثناء، ومن الملائكة استغفار، ومن العباد دعاء.'
+        },
+        {
+          id: 2,
+          type: 'single',
+          text: 'مؤلف منظومة المقدمة هو الإمام:',
+          options: ['الجمزوري', 'ابن الجزري', 'ابن الجوزي'],
+          correct: ['ابن الجزري'],
+          note: 'الجمزوري مؤلف «تحفة الأطفال»، وابن الجزري مؤلف «المقدمة الجزرية».'
+        },
+        {
+          id: 3,
+          type: 'single',
+          text: 'تكون الصلاة على النبي محمد ﷺ (استغفاراً) إذا كانت من:',
+          options: ['العباد', 'الملائكة', 'الله عز وجل'],
+          correct: ['الملائكة'],
+          note: ''
+        },
+        {
+          id: 4,
+          type: 'single',
+          text: 'حفظ الإمام ابن الجزري القرآن الكريم وعمره:',
+          options: ['14 عامًا', '13 عامًا', '15 عامًا', '17 عامًا'],
+          correct: ['13 عامًا'],
+          note: 'حفظه وهو ابن 13 عاماً، وصلّى إماماً في 14، وأفرد في 15، وجمع في 17.'
+        },
+        {
+          id: 5,
+          type: 'single',
+          text: 'المقصود بكلمة (وَتَاءِ أُنْثَى لَمْ تَكُنْ تُكْتَبْ بِهَا) في أبيات المقدمة:',
+          options: [
+            'هو باب المقطوع والموصول',
+            'هو باب ما رُسِمَ بالتاءات المبسوطة من هاءات التأنيث',
+            'هو باب الوقف والابتداء'
+          ],
+          correct: ['هو باب ما رُسِمَ بالتاءات المبسوطة من هاءات التأنيث'],
+          note: 'أي تاء التأنيث المرسومة تاءً مفتوحة (مبسوطة) وليست هاءً مربوطة.'
+        },
+        {
+          id: 6,
+          type: 'single',
+          text: 'تكون الصلاة على النبي محمد ﷺ (ثناءً) إذا كانت من:',
+          options: ['العباد', 'الملائكة', 'الله عز وجل'],
+          correct: ['الله عز وجل'],
+          note: 'صلاة الله على نبيه ثناؤه عليه في الملأ الأعلى.'
+        },
+        {
+          id: 7,
+          type: 'single',
+          text: 'ابتدأ الناظم المتن بـ:',
+          options: ['عنوان المتن', 'كلمة (المقدمة)', 'البسملة'],
+          correct: ['البسملة'],
+          note: 'اقتداءً بالقرآن الكريم وبسنة النبي ﷺ.'
+        },
+        {
+          id: 8,
+          type: 'single',
+          text: 'عدد أبيات متن المقدمة الجزرية:',
+          options: ['109', '107', '108'],
+          correct: ['107'],
+          note: 'لقول الناظم: «أبياتها قافٌ وزايٌ في العدد» (ق=100، ز=7)، وبزيادة بيتَي الخاتمة تصير 109.'
+        },
+        {
+          id: 9,
+          type: 'single',
+          text: 'صلّى الإمام ابن الجزري بالناس إماماً وعمره:',
+          options: ['15 عامًا', '14 عامًا', '17 عامًا', '13 عامًا'],
+          correct: ['14 عامًا'],
+          note: ''
+        },
+        {
+          id: 10,
+          type: 'single',
+          text: 'المقصود بكلمة (المواقف) في أبيات المقدمة هو:',
+          options: ['السكت والإدراج', 'مواضع السجدات', 'باب الوقف والابتداء'],
+          correct: ['باب الوقف والابتداء'],
+          note: ''
+        },
+        {
+          id: 11,
+          type: 'single',
+          text: 'توفي مؤلف المتن عام:',
+          options: ['388 هجري', '883 هجري', '833 هجري'],
+          correct: ['833 هجري'],
+          note: 'توفي يوم الجمعة 5 ربيع الأول سنة 833 هـ بمدينة شيراز.'
+        },
+        {
+          id: 12,
+          type: 'single',
+          text: 'وُلِدَ الإمام ابن الجزري عام:',
+          options: ['750 هجري', '570 هجري', '751 هجري'],
+          correct: ['751 هجري'],
+          note: 'وُلد بدمشق ليلة السبت 25 رمضان سنة 751 هـ.'
+        },
+        {
+          id: 13,
+          type: 'multi',
+          text: 'من مؤلفات الإمام ابن الجزري (اختر جميع الإجابات الصحيحة):',
+          options: [
+            'الدرة المضية في القراءات الثلاث',
+            'النشر في القراءات العشر',
+            'متن تحفة الأطفال والغلمان',
+            'متن حرز الأماني ووجه التهاني',
+            'طيبة النشر في القراءات العشر'
+          ],
+          correct: [
+            'الدرة المضية في القراءات الثلاث',
+            'النشر في القراءات العشر',
+            'طيبة النشر في القراءات العشر'
+          ],
+          note: '«التحفة» للجمزوري، و«حرز الأماني» (الشاطبية) للإمام الشاطبي.'
+        },
+        {
+          id: 14,
+          type: 'single',
+          text: 'الإمام ابن الجزري هو:',
+          options: [
+            'محمد بن محمد بن محمد بن يوسف بن علي العمري الدمشقي',
+            'محمد بن يوسف بن علي العمري الدمشقي',
+            'محمد بن محمد بن محمد بن علي بن يوسف العمري الدمشقي'
+          ],
+          correct: ['محمد بن محمد بن محمد بن علي بن يوسف العمري الدمشقي'],
+          note: 'كنيته أبو الخير، ولقبه شمس الدين ابن الجزري.'
+        },
+        {
+          id: 15,
+          type: 'single',
+          text: 'جمع الإمام ابن الجزري القراءات وعمره:',
+          options: ['15 عامًا', '17 عامًا', '14 عامًا', '13 عامًا'],
+          correct: ['17 عامًا'],
+          note: ''
+        },
+        {
+          id: 16,
+          type: 'single',
+          text: 'محل خروج الحرف يُسمّى:',
+          options: ['زمن الحرف', 'صفة الحرف', 'مخرج الحرف'],
+          correct: ['مخرج الحرف'],
+          note: ''
+        },
+        {
+          id: 17,
+          type: 'single',
+          text: 'اشتهر (ابن الجزري) بذلك نسبةً إلى:',
+          options: [
+            'جزيرة أرواد في سوريا',
+            'جزيرة ابن عمر على نهر دجلة',
+            'جزيرة العباس في سوريا'
+          ],
+          correct: ['جزيرة ابن عمر على نهر دجلة'],
+          note: ''
+        },
+        {
+          id: 18,
+          type: 'single',
+          text: 'وُلِدَ مؤلف المتن في شهر:',
+          options: ['شوال', 'شعبان', 'رمضان'],
+          correct: ['رمضان'],
+          note: 'ليلة الخامس والعشرين من رمضان سنة 751 هـ.'
+        },
+        {
+          id: 19,
+          type: 'single',
+          text: 'أفرد الإمام ابن الجزري القراءات وعمره:',
+          options: ['17 عامًا', '14 عامًا', '15 عامًا', '13 عامًا'],
+          correct: ['15 عامًا'],
+          note: ''
+        },
+        {
+          id: 20,
+          type: 'single',
+          text: 'الهاء في كلمة (محبِّه) من قول الناظم: (ومُقرِئِ القُرآنِ مَعْ مُحِبِّهْ) تعود على:',
+          options: ['القرآن الكريم فقط', 'قارئ القرآن الكريم فقط', 'القرآن الكريم وقارئه'],
+          correct: ['القرآن الكريم وقارئه'],
+          note: 'تشمل محبّ القرآن ومحبّ قارئه/مقرئه (وقيل: تعود على النبي ﷺ أيضاً).'
+        }
+      ];
+
+      const OK_PHRASES = ['بارك الله فيك', 'أحسنت', 'ما شاء الله'];
+      const ERR_PHRASES = ['ولا يهمك', 'قوم وحاول تاني', 'يكفيك شرف المحاولة'];
+      const ARABIC_LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ'];
+      const MAX_DAILY_ATTEMPTS = 3;
+      const STORAGE_KEY = 'itqan_jazariyyah_attempts_v1';
+
+      /* 6 Dynamic Certificate Palettes (chosen per contestant name) */
+      const CERT_THEMES = [
+        {
+          name: 'emerald',
+          bg: 'linear-gradient(155deg, #fffdf5 0%, #f1e6c6 100%)',
+          primary: '#094a34',
+          accent: '#c99b2a',
+          inner: 'rgba(9, 74, 52, 0.42)',
+          styleClass: 'style-ornate'
+        },
+        {
+          name: 'sapphire',
+          bg: 'linear-gradient(155deg, #fbfdff 0%, #e4edf8 100%)',
+          primary: '#163b6b',
+          accent: '#c89b32',
+          inner: 'rgba(22, 59, 107, 0.36)',
+          styleClass: 'style-dashed'
+        },
+        {
+          name: 'burgundy',
+          bg: 'linear-gradient(155deg, #fffaf8 0%, #f5e2df 100%)',
+          primary: '#6e1d2f',
+          accent: '#c8942d',
+          inner: 'rgba(110, 29, 47, 0.35)',
+          styleClass: 'style-ornate'
+        },
+        {
+          name: 'teal',
+          bg: 'linear-gradient(155deg, #f8fffd 0%, #dcedeb 100%)',
+          primary: '#0b5159',
+          accent: '#b98732',
+          inner: 'rgba(11, 81, 89, 0.36)',
+          styleClass: 'style-dashed'
+        },
+        {
+          name: 'plum',
+          bg: 'linear-gradient(155deg, #fdfaff 0%, #eee4f5 100%)',
+          primary: '#4f2461',
+          accent: '#c7972d',
+          inner: 'rgba(79, 36, 97, 0.35)',
+          styleClass: 'style-ornate'
+        },
+        {
+          name: 'olive',
+          bg: 'linear-gradient(155deg, #fefef7 0%, #ecebd0 100%)',
+          primary: '#3f521a',
+          accent: '#bc9124',
+          inner: 'rgba(63, 82, 26, 0.36)',
+          styleClass: 'style-dashed'
+        }
+      ];
+
+      /* ==========================================================
+         2. EMBEDDED WAV AUDIO SYNTHESIS (100% Offline, Real WAV)
+         ========================================================== */
+      const SR = 12000;
+      let audioMuted = false;
+      const sounds = { applause: null, wrong: null, fanfare: null };
+
+      function samplesToWavDataUri(samples) {
+        let peak = 0;
+        for (let i = 0; i < samples.length; i++) {
+          const a = Math.abs(samples[i]);
+          if (a > peak) peak = a;
+        }
+        const scale = peak > 0 ? 0.88 / peak : 1;
+        const n = samples.length;
+        const dataLen = n * 2;
+        const buf = new ArrayBuffer(44 + dataLen);
+        const dv = new DataView(buf);
+        const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(off + i, s.charCodeAt(i)); };
+        writeStr(0, 'RIFF');
+        dv.setUint32(4, 36 + dataLen, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        dv.setUint32(16, 16, true);
+        dv.setUint16(20, 1, true);
+        dv.setUint16(22, 1, true);
+        dv.setUint32(24, SR, true);
+        dv.setUint32(28, SR * 2, true);
+        dv.setUint16(32, 2, true);
+        dv.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        dv.setUint32(40, dataLen, true);
+        let pos = 44;
+        for (let i = 0; i < n; i++, pos += 2) {
+          let v = samples[i] * scale;
+          if (v > 1) v = 1;
+          else if (v < -1) v = -1;
+          dv.setInt16(pos, Math.round(v * 32767), true);
+        }
+        const bytes = new Uint8Array(buf);
+        let bin = '';
+        const chunk = 8192;
+        for (let i = 0; i < bytes.length; i += chunk) {
+          bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+        }
+        return 'data:audio/wav;base64,' + btoa(bin);
+      }
+
+      function mulberry32(seed) {
+        return function () {
+          let t = (seed += 0x6D2B79F5);
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function buildApplauseWav() {
+        const dur = 1.38;
+        const n = Math.floor(SR * dur);
+        const out = new Float32Array(n);
+        const rand = mulberry32(1447);
+        for (let i = 0; i < 62; i++) {
+          const t0 = rand() * (dur - 0.16);
+          const swell = Math.min(1, t0 / 0.16 + 0.25);
+          const tail = t0 > 0.52 ? Math.exp(-(t0 - 0.52) * 2.0) : 1;
+          const amp = (0.3 + rand() * 0.6) * swell * tail;
+          const clapLen = Math.floor(SR * (0.03 + rand() * 0.036));
+          const center = 950 + rand() * 1450;
+          const q = 0.35 + rand() * 0.3;
+          const startIdx = Math.floor(t0 * SR);
+          const w0 = (2 * Math.PI * center) / SR;
+          const alpha = Math.sin(w0) / (2 * q);
+          const b0 = alpha, b2 = -alpha, a0 = 1 + alpha, a1 = -2 * Math.cos(w0), a2 = 1 - alpha;
+          let y1 = 0, y2 = 0, x1 = 0, x2 = 0;
+          for (let j = 0; j < clapLen; j++) {
+            const idx = startIdx + j;
+            if (idx >= n) break;
+            const tj = j / SR;
+            const e = (1 - Math.exp(-tj / 0.0018)) * Math.exp(-tj / 0.011);
+            const x = rand() * 2 - 1;
+            const y = (b0 * x + b2 * x2 - a1 * y1 - a2 * y2) / a0;
+            x2 = x1; x1 = x; y2 = y1; y1 = y;
+            out[idx] += y * e * amp;
+          }
+        }
+        let wash = 0;
+        for (let i = 0; i < n; i++) {
+          const t = i / SR;
+          const env = Math.min(1, t / 0.15) * (t > 0.5 ? Math.exp(-(t - 0.5) * 2.2) : 1);
+          wash = 0.72 * wash + 0.28 * (rand() * 2 - 1);
+          out[i] += wash * 0.065 * env;
+        }
+        const fade = Math.floor(SR * 0.08);
+        for (let j = 0; j < fade; j++) out[n - 1 - j] *= j / fade;
+        return samplesToWavDataUri(out);
+      }
+
+      function buildTataWrongWav() {
+        const dur = 0.68;
+        const n = Math.floor(SR * dur);
+        const out = new Float32Array(n);
+        const notes = [
+          [330.0, 0.0, 0.19, 0.85],
+          [233.08, 0.21, 0.41, 1.0]
+        ];
+        for (const [freq, t0, nd, amp] of notes) {
+          const s0 = Math.floor(t0 * SR);
+          const len = Math.floor(nd * SR);
+          let phase = 0;
+          for (let j = 0; j < len; j++) {
+            const idx = s0 + j;
+            if (idx >= n) break;
+            const t = j / SR;
+            const slide = freq < 260 ? 1 - 0.045 * (t / nd) : 1;
+            const vib = freq < 260 && t > 0.08 ? 1 + 0.012 * Math.sin(2 * Math.PI * 16 * t) : 1;
+            phase += (freq * slide * vib) / SR;
+            const frac = phase - Math.floor(phase);
+            const saw = 2 * frac - 1;
+            const tp = 2 * Math.PI * phase;
+            const w = 0.55 * Math.sin(tp) + 0.28 * Math.sin(2 * tp) + 0.17 * Math.sin(3 * tp) + 0.22 * saw;
+            const env = Math.min(1, t / 0.015) * Math.min(1, (nd - t) / 0.06);
+            out[idx] += w * env * amp;
+          }
+        }
+        let prev = 0;
+        for (let i = 0; i < n; i++) {
+          prev = 0.55 * prev + 0.45 * out[i];
+          out[i] = prev;
+        }
+        return samplesToWavDataUri(out);
+      }
+
+      function buildFanfareWav() {
+        const dur = 1.45;
+        const n = Math.floor(SR * dur);
+        const out = new Float32Array(n);
+        const notes = [
+          [523.25, 0.0, 0.45, 0.65],
+          [659.25, 0.12, 0.48, 0.7],
+          [783.99, 0.24, 0.55, 0.75],
+          [1046.5, 0.38, 1.0, 0.95]
+        ];
+        for (const [freq, t0, nd, amp] of notes) {
+          const s0 = Math.floor(t0 * SR);
+          const len = Math.floor(nd * SR);
+          for (let j = 0; j < len; j++) {
+            const idx = s0 + j;
+            if (idx >= n) break;
+            const t = j / SR;
+            const env = (1 - Math.exp(-t / 0.006)) * Math.exp(-t / (nd * 0.42));
+            const wt = 2 * Math.PI * freq * t;
+            out[idx] += (0.72 * Math.sin(wt) + 0.22 * Math.sin(2 * wt) * Math.exp(-t * 4) + 0.1 * Math.sin(3 * wt) * Math.exp(-t * 7)) * env * amp;
+          }
+        }
+        const fade = Math.floor(SR * 0.08);
+        for (let j = 0; j < fade; j++) out[n - 1 - j] *= j / fade;
+        return samplesToWavDataUri(out);
+      }
+
+      function initSounds() {
+        if (sounds.applause) return;
+        sounds.applause = new Audio(buildApplauseWav());
+        sounds.wrong = new Audio(buildTataWrongWav());
+        sounds.fanfare = new Audio(buildFanfareWav());
+        Object.values(sounds).forEach(a => { a.preload = 'auto'; });
+      }
+
+      function playSound(name) {
+        if (audioMuted) return;
+        initSounds();
+        const a = sounds[name];
+        if (!a) return;
+        try {
+          a.currentTime = 0;
+          const p = a.play();
+          if (p && p.catch) p.catch(() => {});
+        } catch (e) {}
+      }
+
+      /* ==========================================================
+         3. LOCALSTORAGE ATTEMPTS TRACKING (3/day per name)
+         ========================================================== */
+      function getTodayKey() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function normalizeName(name) {
+        return name.trim().replace(/\s+/g, ' ').toLowerCase();
+      }
+
+      function loadStore() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveStore(store) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+        } catch (e) {}
+      }
+
+      function getPlayerStats(rawName) {
+        const key = normalizeName(rawName);
+        if (!key) return { todayCount: 0, totalCount: 0, remaining: MAX_DAILY_ATTEMPTS };
+        const store = loadStore();
+        const rec = store[key] || { total: 0, days: {} };
+        const today = getTodayKey();
+        const todayCount = (rec.days && rec.days[today]) || 0;
+        return {
+          todayCount,
+          totalCount: rec.total || 0,
+          remaining: Math.max(0, MAX_DAILY_ATTEMPTS - todayCount)
+        };
+      }
+
+      function recordAttemptStart(rawName) {
+        const key = normalizeName(rawName);
+        const store = loadStore();
+        const today = getTodayKey();
+        if (!store[key]) store[key] = { displayName: rawName.trim(), total: 0, days: {} };
+        if (!store[key].days) store[key].days = {};
+        store[key].displayName = rawName.trim();
+        store[key].days[today] = (store[key].days[today] || 0) + 1;
+        store[key].total = (store[key].total || 0) + 1;
+        saveStore(store);
+        return {
+          todayCount: store[key].days[today],
+          totalCount: store[key].total,
+          remaining: Math.max(0, MAX_DAILY_ATTEMPTS - store[key].days[today])
+        };
+      }
+
+      /* ==========================================================
+         4. HELPERS (Shuffle, Special Tail Pin, Grade, Hash)
+         ========================================================== */
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      function shuffleOptionsPinSpecial(opts) {
+        const tailRe = /(جميع ما ذكر|كل ما ذكر|لا شيء مما ذكر|لا شئ مما ذكر)/;
+        const normal = [];
+        const pinned = [];
+        for (const o of opts) {
+          if (tailRe.test(o)) pinned.push(o);
+          else normal.push(o);
+        }
+        return shuffle(normal).concat(pinned);
+      }
+
+      function pickRandom(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function hashString(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+
+      function getGradeInfo(score100) {
+        if (score100 >= 95) return { label: 'ممتاز مع مرتبة الشرف', stars: 5, passed: true };
+        if (score100 >= 85) return { label: 'ممتاز', stars: 5, passed: true };
+        if (score100 >= 75) return { label: 'جيد جداً', stars: 4, passed: true };
+        if (score100 >= 65) return { label: 'جيد', stars: 3, passed: true };
+        if (score100 >= 50) return { label: 'مقبول', stars: 2, passed: true };
+        return { label: 'لم يجتز', stars: 1, passed: false };
+      }
+
+      function makeCertCode(name, score100, totalAttempt) {
+        const yr = new Date().getFullYear();
+        const h = hashString(`${normalizeName(name)}|${score100}|${totalAttempt}|${getTodayKey()}`);
+        return `ITQ-${yr}-${String(h % 9000 + 1000)}`;
+      }
+
+      /* ==========================================================
+         5. DOM ELEMENTS & GAME STATE
+         ========================================================== */
+      const screens = {
+        start: document.getElementById('screenStart'),
+        quiz: document.getElementById('screenQuiz'),
+        cert: document.getElementById('screenCert'),
+        disc: document.getElementById('screenDisc')
+      };
+
+      const el = {
+        soundToggle: document.getElementById('soundToggle'),
+        soundIcon: document.getElementById('soundIcon'),
+        soundLabel: document.getElementById('soundLabel'),
+        playerName: document.getElementById('playerName'),
+        attemptsInfo: document.getElementById('attemptsInfo'),
+        btnStart: document.getElementById('btnStart'),
+        qCounter: document.getElementById('qCounter'),
+        liveScore: document.getElementById('liveScore'),
+        progressFill: document.getElementById('progressFill'),
+        qTypeBadge: document.getElementById('qTypeBadge'),
+        questionText: document.getElementById('questionText'),
+        optionsList: document.getElementById('optionsList'),
+        feedbackBar: document.getElementById('feedbackBar'),
+        btnConfirmMulti: document.getElementById('btnConfirmMulti'),
+        btnNext: document.getElementById('btnNext'),
+        certCard: document.getElementById('certCard'),
+        certHeading: document.getElementById('certHeading'),
+        certName: document.getElementById('certName'),
+        certScoreNum: document.getElementById('certScoreNum'),
+        certGrade: document.getElementById('certGrade'),
+        certStars: document.getElementById('certStars'),
+        certPercent: document.getElementById('certPercent'),
+        certSealText: document.getElementById('certSealText'),
+        certDate: document.getElementById('certDate'),
+        certCode: document.getElementById('certCode'),
+        certAttemptToday: document.getElementById('certAttemptToday'),
+        certAttemptTotal: document.getElementById('certAttemptTotal'),
+        btnSaveCert: document.getElementById('btnSaveCert'),
+        btnOpenDisc: document.getElementById('btnOpenDisc'),
+        btnRetry: document.getElementById('btnRetry'),
+        btnBackCert: document.getElementById('btnBackCert'),
+        btnBackHome: document.getElementById('btnBackHome'),
+        confettiCanvas: document.getElementById('confetti-canvas')
+      };
+
+      const state = {
+        name: '',
+        deck: [],
+        index: 0,
+        firstTryPoints: 0,
+        hadWrongThisQ: false,
+        solvedThisQ: false,
+        multiSelected: new Set(),
+        attemptToday: 1,
+        attemptTotal: 1,
+        lastResult: null,
+        confettiRAF: null
+      };
+
+      function showScreen(key) {
+        stopConfetti();
+        Object.entries(screens).forEach(([k, node]) => {
+          node.classList.toggle('active', k === key);
+        });
+      }
+
+      /* ==========================================================
+         6. START SCREEN LOGIC
+         ========================================================== */
+      function refreshAttemptsBanner() {
+        const val = el.playerName.value.trim();
+        if (!val) {
+          el.attemptsInfo.classList.remove('exhausted');
+          el.attemptsInfo.textContent = 'اكتب اسمك لعرض عدد محاولاتك المتبقية اليوم';
+          el.btnStart.disabled = false;
+          return;
+        }
+        const stats = getPlayerStats(val);
+        if (stats.remaining <= 0) {
+          el.attemptsInfo.classList.add('exhausted');
+          el.attemptsInfo.textContent = 'انتهت محاولاتك الـ 3 اليوم لهذا الاسم — تتجدد غدًا بإذن الله!';
+          el.btnStart.disabled = true;
+        } else {
+          el.attemptsInfo.classList.remove('exhausted');
+          el.attemptsInfo.textContent = `متبقٍ لك اليوم: ${stats.remaining} من ${MAX_DAILY_ATTEMPTS} محاولات | الإجمالي السابق: ${stats.totalCount}`;
+          el.btnStart.disabled = false;
+        }
+      }
+
+      el.playerName.addEventListener('input', refreshAttemptsBanner);
+      el.playerName.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !el.btnStart.disabled) startGame();
+      });
+
+      el.soundToggle.addEventListener('click', () => {
+        audioMuted = !audioMuted;
+        el.soundIcon.textContent = audioMuted ? '🔇' : '🔊';
+        el.soundLabel.textContent = audioMuted ? 'مكتوم' : 'الصوت';
+        if (!audioMuted) initSounds();
+      });
+
+      function startGame() {
+        const raw = el.playerName.value.trim().replace(/\s+/g, ' ');
+        if (!raw) {
+          el.attemptsInfo.classList.add('exhausted');
+          el.attemptsInfo.textContent = 'من فضلك اكتب اسم المتسابق أولاً!';
+          el.playerName.focus();
+          return;
+        }
+        const stats = getPlayerStats(raw);
+        if (stats.remaining <= 0) {
+          refreshAttemptsBanner();
+          return;
+        }
+        initSounds(); // warm up & unlock on user tap
+        const updated = recordAttemptStart(raw);
+        state.name = raw;
+        state.attemptToday = updated.todayCount;
+        state.attemptTotal = updated.totalCount;
+        state.deck = shuffle(QUESTIONS).map(q => ({
+          ...q,
+          shuffledOptions: shuffleOptionsPinSpecial(q.options)
+        }));
+        state.index = 0;
+        state.firstTryPoints = 0;
+        showScreen('quiz');
+        renderQuestion();
+      }
+
+      el.btnStart.addEventListener('click', startGame);
+
+      /* ==========================================================
+         7. QUIZ SCREEN LOGIC
+         ========================================================== */
+      function setFeedback(kind, title, note) {
+        el.feedbackBar.className = 'feedback-bar' + (kind ? ' ' + kind : '');
+        el.feedbackBar.innerHTML = '';
+        const span = document.createElement('span');
+        span.textContent = title;
+        el.feedbackBar.appendChild(span);
+        if (note) {
+          const small = document.createElement('span');
+          small.className = 'feedback-note';
+          small.textContent = note;
+          el.feedbackBar.appendChild(small);
+        }
+      }
+
+      function renderQuestion() {
+        const q = state.deck[state.index];
+        state.hadWrongThisQ = false;
+        state.solvedThisQ = false;
+        state.multiSelected = new Set();
+
+        const total = state.deck.length;
+        el.qCounter.textContent = `السؤال ${state.index + 1} من ${total}`;
+        el.liveScore.textContent = `النقاط: ${state.firstTryPoints}`;
+        el.progressFill.style.width = `${Math.round(((state.index + 1) / total) * 100)}%`;
+
+        if (q.type === 'multi') {
+          el.qTypeBadge.style.display = 'inline-block';
+          el.qTypeBadge.textContent = 'سؤال متعدد الإجابات — اختر الكل ثم اضغط تأكيد';
+          el.btnConfirmMulti.style.display = 'inline-flex';
+          el.btnConfirmMulti.disabled = true;
+          el.btnNext.style.display = 'none';
+          setFeedback('', 'اختر جميع الإجابات الصحيحة ثم اضغط تأكيد', '');
+        } else {
+          el.qTypeBadge.style.display = 'none';
+          el.btnConfirmMulti.style.display = 'none';
+          el.btnNext.style.display = 'inline-flex';
+          setFeedback('', 'اختر الإجابة الصحيحة', '');
+        }
+
+        el.btnNext.disabled = true;
+        el.btnNext.textContent = state.index === total - 1 ? 'عرض النتيجة والشهادة' : 'السؤال التالي';
+        el.questionText.textContent = q.text;
+
+        el.optionsList.innerHTML = '';
+        const isUltraDense = q.shuffledOptions.length >= 5;
+        const isDense = !isUltraDense && (q.shuffledOptions.length >= 4 || q.shuffledOptions.some(s => s.length > 36));
+        el.optionsList.style.gap = isUltraDense ? '4px' : '';
+
+        q.shuffledOptions.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn' + (isUltraDense ? ' ultra-dense' : isDense ? ' dense' : '') + (q.type === 'multi' ? ' multi' : '');
+          btn.dataset.opt = optText;
+
+          const label = document.createElement('span');
+          label.className = 'opt-label';
+
+          const bullet = document.createElement('span');
+          bullet.className = 'opt-bullet';
+          bullet.textContent = q.type === 'multi' ? '☐' : (ARABIC_LETTERS[idx] || String(idx + 1));
+
+          const txt = document.createElement('span');
+          txt.className = 'opt-text';
+          txt.textContent = optText;
+
+          const icon = document.createElement('span');
+          icon.className = 'opt-icon';
+
+          label.appendChild(bullet);
+          label.appendChild(txt);
+          btn.appendChild(label);
+          btn.appendChild(icon);
+
+          btn.addEventListener('click', () => {
+            if (state.solvedThisQ) return;
+            if (q.type === 'multi') handleMultiToggle(btn, optText);
+            else handleSingleChoice(q, btn, optText);
+          });
+
+          el.optionsList.appendChild(btn);
+        });
+      }
+
+      function handleSingleChoice(q, btn, optText) {
+        const isCorrect = q.correct.includes(optText);
+        if (isCorrect) {
+          state.solvedThisQ = true;
+          btn.classList.remove('wrong');
+          btn.classList.add('correct');
+          btn.querySelector('.opt-icon').textContent = '✅';
+          if (!state.hadWrongThisQ) {
+            state.firstTryPoints++;
+            el.liveScore.textContent = `النقاط: ${state.firstTryPoints}`;
+          }
+          playSound('applause');
+          const phrase = pickRandom(OK_PHRASES);
+          const pointNote = state.hadWrongThisQ
+            ? (q.note ? `${q.note}` : 'أصبتَ بعد المحاولة — لا تُحسب نقطة إلا من أول محاولة.')
+            : (q.note || 'أُضيفت نقطة لإجابتك من أول محاولة!');
+          setFeedback('ok', `✅ ${phrase}!`, pointNote);
+          // Disable all options
+          el.optionsList.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+          el.btnNext.disabled = false;
+        } else {
+          state.hadWrongThisQ = true;
+          btn.classList.remove('wrong');
+          void btn.offsetWidth; // restart shake
+          btn.classList.add('wrong');
+          btn.querySelector('.opt-icon').textContent = '❌';
+          btn.disabled = true;
+          playSound('wrong');
+          const phrase = pickRandom(ERR_PHRASES);
+          setFeedback('err', `❌ ${phrase} — حاول مرة أخرى!`, '');
+        }
+      }
+
+      function handleMultiToggle(btn, optText) {
+        // Clear previous wrong styling on edit
+        btn.classList.remove('wrong');
+        const icon = btn.querySelector('.opt-icon');
+        const bullet = btn.querySelector('.opt-bullet');
+        if (state.multiSelected.has(optText)) {
+          state.multiSelected.delete(optText);
+          btn.classList.remove('selected');
+          bullet.textContent = '☐';
+          icon.textContent = '';
+        } else {
+          state.multiSelected.add(optText);
+          btn.classList.add('selected');
+          bullet.textContent = '✓';
+          icon.textContent = '';
+        }
+        el.btnConfirmMulti.disabled = state.multiSelected.size === 0;
+      }
+
+      el.btnConfirmMulti.addEventListener('click', () => {
+        const q = state.deck[state.index];
+        if (state.solvedThisQ) return;
+        const chosen = Array.from(state.multiSelected);
+        const correctSet = new Set(q.correct);
+        const allRight = chosen.length === q.correct.length && chosen.every(x => correctSet.has(x));
+
+        const btns = Array.from(el.optionsList.querySelectorAll('.opt-btn'));
+        if (allRight) {
+          state.solvedThisQ = true;
+          btns.forEach(b => {
+            b.disabled = true;
+            if (correctSet.has(b.dataset.opt)) {
+              b.classList.remove('selected', 'wrong');
+              b.classList.add('correct');
+              b.querySelector('.opt-bullet').textContent = '✓';
+              b.querySelector('.opt-icon').textContent = '✅';
+            }
+          });
+          if (!state.hadWrongThisQ) {
+            state.firstTryPoints++;
+            el.liveScore.textContent = `النقاط: ${state.firstTryPoints}`;
+          }
+          playSound('applause');
+          const phrase = pickRandom(OK_PHRASES);
+          const note = state.hadWrongThisQ
+            ? (q.note || 'أصبتَ بعد المحاولة — لا تُحسب نقطة إلا من أول محاولة.')
+            : (q.note || 'أحسنت في اختيار جميع الإجابات الصحيحة من أول محاولة!');
+          setFeedback('ok', `✅ ${phrase}!`, note);
+          el.btnConfirmMulti.style.display = 'none';
+          el.btnNext.style.display = 'inline-flex';
+          el.btnNext.disabled = false;
+        } else {
+          state.hadWrongThisQ = true;
+          playSound('wrong');
+          let wrongPicked = 0;
+          btns.forEach(b => {
+            const opt = b.dataset.opt;
+            if (state.multiSelected.has(opt) && !correctSet.has(opt)) {
+              b.classList.remove('selected');
+              b.classList.add('wrong');
+              b.querySelector('.opt-icon').textContent = '❌';
+              wrongPicked++;
+            }
+          });
+          const phrase = pickRandom(ERR_PHRASES);
+          const hint = wrongPicked > 0
+            ? 'أزل الاختيار غير الصحيح وتأكد من اختيار جميع المؤلفات الصحيحة.'
+            : 'اختياراتك صحيحة لكن ما زال هناك مؤلَّف آخر ناقص!';
+          setFeedback('err', `❌ ${phrase} — حاول مرة أخرى!`, hint);
+        }
+      });
+
+      el.btnNext.addEventListener('click', () => {
+        if (state.index < state.deck.length - 1) {
+          state.index++;
+          renderQuestion();
+        } else {
+          showCertificate();
+        }
+      });
+
+      /* ==========================================================
+         8. RESULT, DYNAMIC CERTIFICATE & CONFETTI
+         ========================================================== */
+      function showCertificate() {
+        const total = state.deck.length;
+        const score100 = Math.round((state.firstTryPoints / total) * 100);
+        const grade = getGradeInfo(score100);
+        const themeIdx = hashString(normalizeName(state.name)) % CERT_THEMES.length;
+        const theme = CERT_THEMES[themeIdx];
+        const certCode = makeCertCode(state.name, score100, state.attemptTotal);
+        let dateStr;
+        try {
+          dateStr = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+        } catch (e) {
+          dateStr = getTodayKey();
+        }
+
+        state.lastResult = {
+          name: state.name,
+          score100,
+          firstTryPoints: state.firstTryPoints,
+          total,
+          grade,
+          theme,
+          certCode,
+          dateStr,
+          attemptToday: state.attemptToday,
+          attemptTotal: state.attemptTotal
+        };
+
+        // Apply unique theme per contestant name
+        el.certCard.className = 'cert-card ' + theme.styleClass;
+        el.certCard.style.setProperty('--cert-bg', theme.bg);
+        el.certCard.style.setProperty('--cert-primary', theme.primary);
+        el.certCard.style.setProperty('--cert-accent', theme.accent);
+        el.certCard.style.setProperty('--cert-border-inner', theme.inner);
+
+        el.certHeading.textContent = grade.passed ? 'شهادة تهنئة وتقدير' : 'بطاقة نتيجة الاختبار';
+        el.certName.textContent = state.name;
+        el.certScoreNum.textContent = `${score100} / 100`;
+        el.certGrade.textContent = grade.label;
+        el.certStars.textContent = '⭐'.repeat(grade.stars) + '☆'.repeat(5 - grade.stars);
+        el.certPercent.textContent = `${score100}%`;
+        el.certSealText.textContent = grade.passed ? 'مُعتمد' : 'حاول مجدداً';
+        el.certDate.textContent = dateStr;
+        el.certCode.textContent = certCode;
+        el.certAttemptToday.textContent = `${state.attemptToday} من ${MAX_DAILY_ATTEMPTS}`;
+        el.certAttemptTotal.textContent = String(state.attemptTotal);
+
+        showScreen('cert');
+        if (grade.passed) {
+          playSound('fanfare');
+          startConfetti();
+        } else {
+          playSound('applause');
+        }
+      }
+
+      function startConfetti() {
+        stopConfetti();
+        const canvas = el.confettiCanvas;
+        const ctx = canvas.getContext('2d');
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.floor(rect.width));
+        canvas.height = Math.max(1, Math.floor(rect.height));
+
+        const colors = ['#f0d27a', '#d9b145', '#157c58', '#e85d75', '#3e8ed0', '#fff8df'];
+        const pieces = Array.from({ length: 72 }, () => ({
+          x: Math.random() * canvas.width,
+          y: -Math.random() * canvas.height * 0.85,
+          w: 5 + Math.random() * 6,
+          h: 3 + Math.random() * 5,
+          vy: 1.5 + Math.random() * 2.6,
+          vx: (Math.random() - 0.5) * 1.4,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.14,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+
+        const start = performance.now();
+        function frame(now) {
+          const elapsed = now - start;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          const fade = elapsed > 4600 ? Math.max(0, 1 - (elapsed - 4600) / 1400) : 1;
+          ctx.globalAlpha = fade;
+          for (const p of pieces) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vr;
+            if (p.y > canvas.height + 16 && elapsed < 4000) {
+              p.y = -12;
+              p.x = Math.random() * canvas.width;
+            }
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+          ctx.globalAlpha = 1;
+          if (elapsed < 6000) {
+            state.confettiRAF = requestAnimationFrame(frame);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            state.confettiRAF = null;
+          }
+        }
+        state.confettiRAF = requestAnimationFrame(frame);
+      }
+
+      function stopConfetti() {
+        if (state.confettiRAF) {
+          cancelAnimationFrame(state.confettiRAF);
+          state.confettiRAF = null;
+        }
+        const ctx = el.confettiCanvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, el.confettiCanvas.width, el.confettiCanvas.height);
+      }
+
+      /* Export high-res PNG Certificate via Canvas (works offline on mobile!) */
+      function downloadCertificatePng() {
+        const r = state.lastResult;
+        if (!r) return;
+        const W = 1080, H = 1350;
+        const c = document.createElement('canvas');
+        c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+
+        // Background
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, '#fffdf5');
+        bgGrad.addColorStop(1, '#efe2bf');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Outer border
+        ctx.strokeStyle = r.theme.primary;
+        ctx.lineWidth = 26;
+        ctx.strokeRect(18, 18, W - 36, H - 36);
+        ctx.strokeStyle = r.theme.accent;
+        ctx.lineWidth = 8;
+        ctx.strokeRect(48, 48, W - 96, H - 96);
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(66, 66, W - 132, H - 132);
+
+        // Top medallion
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(W / 2, 190, 74, 0, Math.PI * 2);
+        ctx.fillStyle = '#073d2b';
+        ctx.fill();
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = r.theme.accent;
+        ctx.stroke();
+        ctx.fillStyle = '#f9ebc0';
+        ctx.font = 'bold 46px Amiri, Traditional Arabic, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('إتقان', W / 2, 194);
+        ctx.restore();
+
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = r.theme.primary;
+        ctx.font = 'bold 62px Amiri, Traditional Arabic, serif';
+        ctx.fillText(r.grade.passed ? 'شهادة تهنئة وتقدير' : 'بطاقة نتيجة الاختبار', W / 2, 338);
+
+        ctx.fillStyle = '#334e42';
+        ctx.font = 'bold 34px Amiri, Traditional Arabic, serif';
+        ctx.fillText('تشهد أكاديمية إتقان بأن المتسابق/ـة', W / 2, 412);
+
+        ctx.fillStyle = r.theme.primary;
+        ctx.font = 'bold 74px Amiri, Traditional Arabic, serif';
+        ctx.fillText(r.name, W / 2, 512);
+
+        ctx.strokeStyle = r.theme.accent;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(220, 558);
+        ctx.lineTo(W - 220, 558);
+        ctx.stroke();
+
+        ctx.fillStyle = '#222';
+        ctx.font = 'bold 36px Amiri, Traditional Arabic, serif';
+        ctx.fillText('أتمّ اختبار: التكليف الأول — أبيات المقدمة الجزرية', W / 2, 628);
+
+        // Score & Grade
+        ctx.fillStyle = r.theme.primary;
+        ctx.font = 'bold 82px Amiri, Traditional Arabic, serif';
+        ctx.fillText(`${r.score100} / 100`, W / 2, 745);
+
+        ctx.fillStyle = r.theme.primary;
+        ctx.beginPath();
+        ctx.roundRect(W / 2 - 230, 795, 460, 78, 39);
+        ctx.fill();
+        ctx.strokeStyle = r.theme.accent;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.fillStyle = '#f9ebc0';
+        ctx.font = 'bold 42px Amiri, Traditional Arabic, serif';
+        ctx.fillText(r.grade.label, W / 2, 847);
+
+        // Stars
+        ctx.font = '46px serif';
+        ctx.fillStyle = '#d9a421';
+        ctx.fillText('⭐'.repeat(r.grade.stars) + '☆'.repeat(5 - r.grade.stars), W / 2, 932);
+
+        // Seal
+        ctx.save();
+        ctx.translate(220, 990);
+        ctx.rotate(-0.12);
+        ctx.beginPath();
+        ctx.arc(0, 0, 88, 0, Math.PI * 2);
+        ctx.fillStyle = r.theme.accent;
+        ctx.fill();
+        ctx.lineWidth = 5;
+        ctx.setLineDash([10, 6]);
+        ctx.strokeStyle = '#fff9e6';
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#241802';
+        ctx.font = 'bold 48px Amiri, Traditional Arabic, serif';
+        ctx.fillText(`${r.score100}%`, 0, -4);
+        ctx.font = 'bold 26px Amiri, Traditional Arabic, serif';
+        ctx.fillText(r.grade.passed ? 'مُعتمد' : 'نتيجة', 0, 38);
+        ctx.restore();
+
+        // Details
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#1b352a';
+        ctx.font = 'bold 30px Amiri, Traditional Arabic, serif';
+        ctx.fillText(`التاريخ: ${r.dateStr}`, W - 120, 1020);
+        ctx.fillText(`رقم الشهادة: ${r.certCode}`, W - 120, 1068);
+        ctx.fillText(`محاولة اليوم: ${r.attemptToday} من ${MAX_DAILY_ATTEMPTS} | الإجمالي: ${r.attemptTotal}`, W - 120, 1116);
+
+        // Signature
+        ctx.textAlign = 'center';
+        ctx.strokeStyle = r.theme.accent;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(260, 1170);
+        ctx.lineTo(W - 260, 1170);
+        ctx.stroke();
+        ctx.fillStyle = '#476356';
+        ctx.font = '26px Amiri, Traditional Arabic, serif';
+        ctx.fillText('توقيع المشرف العام', W / 2, 1212);
+        ctx.fillStyle = r.theme.primary;
+        ctx.font = 'bold 42px Amiri, Traditional Arabic, serif';
+        ctx.fillText('مهندس سامي - أكاديمية إتقان', W / 2, 1266);
+
+        const a = document.createElement('a');
+        a.download = `شهادة-إتقان-${r.certCode}.png`;
+        a.href = c.toDataURL('image/png');
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
+      el.btnSaveCert.addEventListener('click', downloadCertificatePng);
+      el.btnOpenDisc.addEventListener('click', () => showScreen('disc'));
+      el.btnRetry.addEventListener('click', () => {
+        showScreen('start');
+        refreshAttemptsBanner();
+      });
+      el.btnBackCert.addEventListener('click', () => showScreen('cert'));
+      el.btnBackHome.addEventListener('click', () => {
+        showScreen('start');
+        refreshAttemptsBanner();
+      });
+
+      // Init banner on load
+      refreshAttemptsBanner();
+    })();
+  </script>
+</body>
+</html>
